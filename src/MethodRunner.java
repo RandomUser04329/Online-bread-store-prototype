@@ -1,7 +1,6 @@
 import java.io.*;
 
 public class MethodRunner {
-    
     public MethodRunner() {}
 
     protected Boolean checkInputByLine() {
@@ -20,13 +19,11 @@ public class MethodRunner {
             System.out.println(lineTokens[0]);
             
             if (lineTokens[0].trim().equals("Customer")) {
-                System.out.println("IS A CUSTOMER");
-
                 return new Customer(lineTokens[1].trim(), lineTokens[2].trim(), lineTokens[3].trim(), lineTokens[4].trim(), lineTokens[5].trim());
             }
         }
 
-        return new Customer("", "", "", "", "");
+        return new Customer
     }
 
 }
