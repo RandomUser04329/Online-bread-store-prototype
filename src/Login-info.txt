@@ -1,0 +1,5 @@
+** Enter the data from the given text after the colon when prompted to within the program terminal **
+                TYPE      USERNAME      PASSWORD        NAME  LAST DOB
+Customer login: Customer, MyAccount123, Rand0mPas2Word, John, Doe, 09/21/2004
+Store Runner login: Store Runner, StoreEmployeeAccount1231, ANotherRadnomnPasswrd2354, Jane, Jill, 01/02/2001
+Owner login: Owner, OwnerAccount23, AVerySectretPsasWord42, Gabe, Smith, 05/23/1993
