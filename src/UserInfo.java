@@ -4,6 +4,7 @@ public abstract class UserInfo {
     protected String lastName;
     private String userPassword;
     protected String userDOB;
+    protected String type;
 
     public UserInfo(String userName, String userPassword, String name, String lastName, String userDOB) {
         this.userName = userName;
@@ -11,7 +12,10 @@ public abstract class UserInfo {
         this.name = name;
         this.lastName = lastName;
         this.userDOB = userDOB;
+        
     }
+    
+    protected abstract String getUserType();
 
     protected String getUserDOB() {
         return userDOB;
@@ -27,7 +31,7 @@ public abstract class UserInfo {
 
     @Override
     public String toString() {
-        return userName + " " + name + " " + lastName + " " + userDOB;
+        return userName + " " + userPassword + " " + name + " " + lastName + " " + userDOB;
     }
 
 }

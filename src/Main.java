@@ -1,31 +1,40 @@
 import java.io.*;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Boolean userFound = false;
-        MethodRunner key = new MethodRunner();
-        
+        Scanner input = new Scanner(System.in);
+        System.out.println("Welcome to the Doughlicious Sourdough bread store");
+        Boolean userSignedIn = false;
+        Boolean quitProgram = false;
+        Program programKey = null;
 
-        while (userFound == false) {
+        try {
+            programKey = new Program();
+        }
+        catch(IOException e) {
+            if (e.getMessage() != null) {
+                System.out.println(e.getMessage());
+            }
+        }
+        catch(Exception e) {
+            if (e.getMessage() != null) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        while (quitProgram == false) {
             try {
-                UserInfo u1 = key.CheckFileForLogins();
-                Customer c;
-
-                if (u1 instanceof Customer) {
-                    c = (Customer) u1;
-                }
+                quitProgram = programKey.promptMainMenu(input);
             }
-            catch (IOException e) {
-                System.out.println(e.getMessage());
-            } 
             catch (Exception e) {
-                System.out.println(e.getMessage());
+                if (e.getMessage() != null) {
+                    System.out.println(e.getMessage());
+                }
+                
             }
         }
 
-        if (userFound == true) {
-
-        }
     }
     
 }
