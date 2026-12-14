@@ -2,15 +2,17 @@ import java.io.*;
 import java.util.*;
 
 public class runner {
-    private final int MAX_OWNERS = 1;
-    private int ownerCount = 0;
-    private int customerCount = 0;
-    private ArrayList<UserData> UserList = new ArrayList<>();
-    private UserData currentActiveUser = null;
+    private static final int MAX_OWNERS = 1;
+    private static int ownerCount = 0;
+    private static int customerCount = 0;
+    private static ArrayList<UserData> UserList = new ArrayList<>();
+    private static UserData currentActiveUser = null;
 
-    public runner() {}
+    public UserData getcurrActiveUser() {
+        return currentActiveUser; 
+    }
 
-    private void fillListWithLogins() throws IOException, Exception{
+    private static void fillListWithLogins() throws IOException, Exception{
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
 
         if (!(new File("Login-info.txt").exists())) {
@@ -29,7 +31,7 @@ public class runner {
                 customerCount++;
             }
             else if (lineTokens[0].trim().equals("Owner")) {
-                if (ownerCount < MAX_OWNERS) {
+                if (ownerCount <= MAX_OWNERS) {
                     Owner o = new Owner(lineTokens[1].trim(), lineTokens[2].trim(), lineTokens[3], lineTokens[4], lineTokens[5]);
                     UserList.add(o);
                     ownerCount++;
@@ -43,7 +45,7 @@ public class runner {
         br.close();
     }
 
-    private String[] mainMenuPrint() {
+    private static String[] mainMenuPrint() {
         String[] PrintArr;
 
         if (currentActiveUser == null) {
@@ -53,54 +55,58 @@ public class runner {
             PrintArr = new String[]{"Welcome ", "Bread catalog", "About us", "Contact", "Settings"};
         }
 
-        if (PrintArr != null) {
-            for (int i = 0; i < PrintArr.length; i++) {
-                if (i == 0) {
-                    System.out.println("q: quit");
-                }
-                if (PrintArr[0].trim().equals("Welcome")) {
-                    System.out.println(PrintArr[0] + " ");
-                    continue;
-                }
-                System.out.println((i + 1) + ": " + PrintArr[i]);
+        for (int i = 0; i < PrintArr.length; i++) {
+            if (i == 0) {
+                System.out.println("q: quit");
             }
+            if (PrintArr[0].trim().equals("Welcome")) {
+                System.out.println(PrintArr[0] + " ");
+                continue;
+            }
+            System.out.println((i + 1) + ": " + PrintArr[i]);
         }
-        
+            
         System.out.print("Enter the # of either choice:");
         
         return PrintArr;
     }
 
-    public Boolean mainMenu(Scanner input) throws Exception {
+    public static boolean mainMenu(Scanner input) throws Exception {
         fillListWithLogins();
         boolean programDone = false;
-        int opt = 0;
+        String opt = "";
 
         while (programDone == false) {
             String[] arr = mainMenuPrint();
-            opt = input.nextInt();
+            opt = input.next();
 
-            if (Integer.toString(opt).trim().equals("q")) {
+            if (opt.trim().equals("q")) {
                 programDone = true;
                 return programDone;
             }
-            else {
-                for (int i = 0; i < arr.length; i++) {
-                    if (opt == i) {
-                        break;
-                    }
-                    else if (i == arr.length - 1 && opt != i) {
-                        throw new Exception("Incorrect # option. Try again.");
-                    }
+
+            for (int i = 0; i < arr.length; i++) {
+                if (Integer.parseInt(opt.trim()) == (i + 1)) {
+                    break;
                 }
+                else if (i == arr.length - 1 && Integer.parseInt(opt.trim()) != (i + 1)) {
+                    throw new Exception("Incorrect # option. Try again.");
+                }
+            }
+
+            if (opt.trim().equals("1")) {
+                System.out.println("Here");
+                programDone = SignIn.SignInMenu(input);
             }
         }
 
-        if (opt == 1) {
-            SignInMenu(input);
+        /*
+        if (opt.trim().equals("1")) {
+            System.out.println("Here");
+            programDone = SignIn.SignInMenu(input);
         }
+        */
 
         return programDone; 
     }
-
 }

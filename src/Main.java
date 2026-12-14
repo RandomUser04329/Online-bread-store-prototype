@@ -6,11 +6,10 @@ public class Main {
         Scanner input = new Scanner(System.in);
         System.out.println("Welcome to the Doughlicious Sourdough bread store");
         Boolean program = false;
-        runner p = new runner();
 
         while (program == false) {
             try {
-                program = p.mainMenu(input);
+                program = runner.mainMenu(input);
             }
             catch (Exception e) {
                 if (e.getMessage() != null) {

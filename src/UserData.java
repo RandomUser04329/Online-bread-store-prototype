@@ -24,7 +24,7 @@ public abstract class UserData {
     protected String getUserpassword() {
         return userPassword;
     }
-   
+    
     protected String getUserName() {
         return userName;
     }
