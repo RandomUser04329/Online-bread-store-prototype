@@ -1,23 +1,21 @@
 import java.io.*;
 import java.util.*;
 
-public class Program {
-    private static final int MAX_OWNERS = 1;
-    private static int ownerCount = 0;
-    private static int customerCount = 0;
-    private static ArrayList<UserInfo> UserList = new ArrayList<>();
-    private static UserInfo currentActiveUser = null;
+public class runner {
+    private final int MAX_OWNERS = 1;
+    private int ownerCount = 0;
+    private int customerCount = 0;
+    private ArrayList<UserData> UserList = new ArrayList<>();
+    private UserData currentActiveUser = null;
 
-    public Program() throws IOException, Exception {
-        fillListWithLogins();
-    }
+    public runner() {}
 
-    protected static ArrayList<UserInfo> getUserList() {
-        return UserList;
-    }
-    
     private void fillListWithLogins() throws IOException, Exception{
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
+
+        if (!(new File("Login-info.txt").exists())) {
+            throw new IOException("The given file does not exist.");
+        }
 
         while (br.ready()) {
             String fileLine = br.readLine();
@@ -40,16 +38,13 @@ public class Program {
                 else {
                     throw new Exception("Error; Can only have 1 owner.");
                 }
-            
             }
-
         }
-
         br.close();
     }
 
-    private String[] menuPrint() {
-        String[] PrintArr = null;
+    private String[] mainMenuPrint() {
+        String[] PrintArr;
 
         if (currentActiveUser == null) {
             PrintArr = new String[]{"Sign in", "Bread catalog", "About us", "Contact"};
@@ -76,17 +71,18 @@ public class Program {
         return PrintArr;
     }
 
-    protected Boolean promptMainMenu(Scanner input) throws Exception {
-        Scanner inp = new Scanner(System.in);
+    public Boolean mainMenu(Scanner input) throws Exception {
+        fillListWithLogins();
         boolean programDone = false;
+        int opt = 0;
 
         while (programDone == false) {
-            String[] arr = menuPrint();
-            int opt = inp.nextInt();
+            String[] arr = mainMenuPrint();
+            opt = input.nextInt();
 
             if (Integer.toString(opt).trim().equals("q")) {
                 programDone = true;
-                opt = 0;
+                return programDone;
             }
             else {
                 for (int i = 0; i < arr.length; i++) {
@@ -98,19 +94,13 @@ public class Program {
                     }
                 }
             }
-
-            
-            if (!(Integer.toString(opt).trim().equals("q"))) {
-                if (opt == 1) {
-                    UserCreation.signIn(input);
-                }
-            }
-            
         }
 
+        if (opt == 1) {
+            SignInMenu(input);
+        }
 
         return programDone; 
-
     }
 
 }

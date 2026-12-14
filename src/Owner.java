@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Owner extends UserInfo {
+public class Owner extends UserData {
     private ArrayList<Customer> allCustomers = new ArrayList<>();
 
     public Owner(String userName, String userPassword, String name, String lastName, String userDOB) {

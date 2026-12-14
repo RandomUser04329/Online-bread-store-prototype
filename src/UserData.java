@@ -1,4 +1,4 @@
-public abstract class UserInfo {
+public abstract class UserData {
     protected String userName;
     protected String name;
     protected String lastName;
@@ -6,7 +6,7 @@ public abstract class UserInfo {
     protected String userDOB;
     protected String type;
 
-    public UserInfo(String userName, String userPassword, String name, String lastName, String userDOB) {
+    public UserData(String userName, String userPassword, String name, String lastName, String userDOB) {
         this.userName = userName;
         this.userPassword = userPassword;
         this.name = name;
