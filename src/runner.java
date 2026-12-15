@@ -8,8 +8,12 @@ public class runner {
     private static ArrayList<UserData> UserList = new ArrayList<>();
     private static UserData currentActiveUser = null;
 
-    public UserData getcurrActiveUser() {
+    public static UserData getcurrActiveUser() {
         return currentActiveUser; 
+    }
+
+    public static ArrayList<UserData> getUserList() {
+        return UserList;
     }
 
     private static void fillListWithLogins() throws IOException, Exception{
@@ -99,13 +103,6 @@ public class runner {
                 programDone = SignIn.SignInMenu(input);
             }
         }
-
-        /*
-        if (opt.trim().equals("1")) {
-            System.out.println("Here");
-            programDone = SignIn.SignInMenu(input);
-        }
-        */
 
         return programDone; 
     }
