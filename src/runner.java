@@ -16,7 +16,7 @@ public class runner {
         return UserList;
     }
 
-    private static void fillListWithLogins() throws IOException, Exception{
+    public static void fillListWithLogins() throws IOException, Exception{
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
 
         if (!(new File("Login-info.txt").exists())) {
