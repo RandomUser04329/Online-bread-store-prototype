@@ -2,4 +2,5 @@
 ONLY 1 OWNER LOGIN CAN BE REGISTERED UNLESS YOU DELETE THE CURRENT OWNER
                 TYPE      USERNAME      PASSWORD        NAME  LAST DOB
 Customer login: Customer, MyAccount123, PassW0rd, John, Doe, 09/21/2004
+Customer login: Customer, simpleAcc, passw2rd, john, carl, 00/00/0000
 Owner login: Owner, OwnerAccount23, AVerySectretPsasWord42, Gabe, Smith, 05/23/1993

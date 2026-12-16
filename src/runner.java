@@ -12,11 +12,15 @@ public class runner {
         return currentActiveUser; 
     }
 
+    public static void setCurrentActiveUser(UserData newUser) {
+        currentActiveUser = newUser;
+    }
+
     public static ArrayList<UserData> getUserList() {
         return UserList;
     }
 
-    public static void fillListWithLogins() throws IOException, Exception{
+    public static void fillListWithLogins() throws IOException, Exception {
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
 
         if (!(new File("Login-info.txt").exists())) {
@@ -35,7 +39,7 @@ public class runner {
                 customerCount++;
             }
             else if (lineTokens[0].trim().equals("Owner")) {
-                if (ownerCount <= MAX_OWNERS) {
+                if (ownerCount < MAX_OWNERS) {
                     Owner o = new Owner(lineTokens[1].trim(), lineTokens[2].trim(), lineTokens[3], lineTokens[4], lineTokens[5]);
                     UserList.add(o);
                     ownerCount++;
@@ -99,8 +103,7 @@ public class runner {
             }
 
             if (opt.trim().equals("1")) {
-                System.out.println("Here");
-                programDone = SignIn.SignInMenu(input);
+                SignIn.SignInMenu(input);
             }
         }
 

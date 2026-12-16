@@ -5,105 +5,99 @@ public class SignIn {
     private static String pw = ""; 
     private static String dob = "";
 
-    private static void signInUsername(Scanner input) throws Exception {
+    private static String signInUsername(Scanner input) throws Exception {
+        ArrayList<UserData> tempList = runner.getUserList();
         String userN = "";
 
         while (userN.equals("")) {
             System.out.print("Enter your username: ");
             userN = input.next();
             
-            ArrayList<UserData> tempList = runner.getUserList();
             for (int i = 0; i < tempList.size(); i++) {
-                //System.out.println(tempList.get(i).getUserName().toLowerCase());
-
                 if (tempList.get(i).getUserName().trim().equalsIgnoreCase(userN)) {
-                    throw new Exception("Username is not available.");
+                    break;
                 }
                 else {
                     if (i == tempList.size() - 1){
-                        userName = userN;
-                        break;
+                        throw new Exception("Could not find the matching username.");
                     }
                 }
             }
 
         }
+
+        return userN;
     }   
 
-    private static String signInPW(Scanner input) {
+    private static String signInPW(Scanner input) throws Exception{
+        ArrayList<UserData> tempList = runner.getUserList();
         String userPW = "";
+
+        while (userPW.equals("")) {
+            System.out.print("Enter your Password: ");
+            userPW = input.next();
+            
+            for (int i = 0; i < tempList.size(); i++) {
+                if (tempList.get(i).getUserpassword().trim().equalsIgnoreCase(userPW)) {
+                    break;
+                }
+                else {
+                    if (i == tempList.size() - 1){
+                        throw new Exception("Password is not available.");
+                    }
+                }
+            }
+        }
 
         return userPW;
     }
 
 
 
-    private static String[] SignInMenuPrint() {
-        String[] signInPrint = {"Username", "Password", "Date of Birth"};
+    private static void SignInMenuPrint() {
+        String[] signInPrint = {"Username", "Password"};
 
-        for (int i = 0; i < signInPrint.length; i++) {
-            if (userName.equals("") && pw.equals("") && dob.equals("")) {
-                System.out.println(i + ": " + signInPrint[i]);
+        if (!(userName.equals(""))) {
+            System.out.println("0: " + signInPrint[0] + " (" + userName + ")");
+        }
+        else {
+            System.out.println("0: " + signInPrint[0]);
+        }
+        if (!(pw.equals(""))) {
+            System.out.print("1: " + signInPrint[1] + " (");
+            for (int j = 0; j < pw.length(); j++) {
+                System.out.print("*");
             }
-            else if (!userName.equals("")) {
-                if (signInPrint[i].equals("Username")) {
-                    System.out.println(i + ": " + signInPrint[i] + "(" + userName + ")");
-                }
-                else {
-                    System.out.println(i + ": " + signInPrint[i]);
-                }
-            }
-            else if (!pw.equals("")) {
-                if (signInPrint[i].equals("Password")) {
-                    System.out.print(i + ": " + signInPrint[i] + "(");
-
-                    for (int j = 0; j < pw.length(); j++) {
-                        System.out.print("*");
-                    }
-
-                    System.out.println(")");
-                }
-                else {
-                    System.out.println(i + ": " + signInPrint[i]);
-                }
-            }
-            
-            
+            System.out.println(")");
+        }
+        else {
+            System.out.println("1: " + signInPrint[1]);
         }
 
         System.out.print("Enter the # of either options: ");
-
-        return signInPrint;
     }
 
-    public static boolean SignInMenu(Scanner input) throws Exception {
+    public static void SignInMenu(Scanner input) throws Exception {
         boolean signInDone = false;
+        String option;
 
-        while(signInDone == false) {
-            String[] print = SignInMenuPrint();
-            String option = input.next();
+        while (signInDone == false) {
+            SignInMenuPrint();
+            option = input.next();
 
-            for (int i = 0; i < print.length; i++) {
-                if (option.trim().equals("0")) {
-                    signInUsername(input);
-                } else if (option.trim().equals("1")) {
-                    signInPW(input);
-                } 
+            if (option.trim().equals("0")) {
+                userName = signInUsername(input);
+            } else if (option.trim().equals("1")) {
+                pw = signInPW(input);
             }
-        }
+
+            if (!userName.equals("") && !pw.equals("")) {
+                System.out.println("Welcome, " + userName + ".");
+                signInDone = true;
+                //runner.currentActiveUser;
+            }
 
 
-        return signInDone;
-    }
-
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-
-        try {
-            boolean v = SignInMenu(input);
-        }
-        catch (Exception e) {
-            System.out.println(e.getMessage());
         }
     }
 }
