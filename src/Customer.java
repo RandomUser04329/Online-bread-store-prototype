@@ -9,7 +9,12 @@ public class Customer extends UserData {
     }
 
     @Override
-    protected String getUserType() {
+    public void setUserType(String uType) {
+        type = uType;
+    }
+
+    @Override
+    public String getUserType() {
         return type;
     }
 

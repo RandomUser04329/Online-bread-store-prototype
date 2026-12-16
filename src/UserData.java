@@ -1,9 +1,9 @@
 public abstract class UserData {
-    protected String userName;
-    protected String name;
-    protected String lastName;
+    private String userName;
+    private String name;
+    private String lastName;
     private String userPassword;
-    protected String userDOB;
+    private String userDOB;
     protected String type;
 
     public UserData(String userName, String userPassword, String name, String lastName, String userDOB) {
@@ -15,17 +15,19 @@ public abstract class UserData {
         
     }
     
-    protected abstract String getUserType();
+    public abstract void setUserType(String uType);
 
-    protected String getUserDOB() {
+    public abstract String getUserType();
+
+    public String getUserDOB() {
         return userDOB;
     }
 
-    protected String getUserpassword() {
+    public String getUserpassword() {
         return userPassword;
     }
     
-    protected String getUserName() {
+    public String getUserName() {
         return userName;
     }
 

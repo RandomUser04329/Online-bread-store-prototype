@@ -5,11 +5,16 @@ public class Owner extends UserData {
 
     public Owner(String userName, String userPassword, String name, String lastName, String userDOB) {
         super(userName, userPassword, name, lastName, userDOB);
-        this.type = "Owner";
+        
+    }
+
+    @Override 
+    public void setUserType(String uType) {
+        this.type = uType;
     }
 
     @Override
-    protected String getUserType() {
+    public String getUserType() {
         return type;
     }
 
