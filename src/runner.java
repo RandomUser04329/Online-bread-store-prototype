@@ -2,8 +2,7 @@ import java.io.*;
 import java.util.*;
 
 public class runner {
-    private static final int MAX_OWNERS = 1;
-    private static int ownerCount = 0;
+private static int ownerCount = 0;
     private static int customerCount = 0;
     private static ArrayList<UserData> UserList = new ArrayList<>();
     private static UserData currentActiveUser = null;
@@ -39,15 +38,9 @@ public class runner {
                 customerCount++;
             }
             else if (lineTokens[0].trim().equals("Owner")) {
-                if (ownerCount < MAX_OWNERS) {
-                    Owner o = new Owner(lineTokens[1].trim(), lineTokens[2].trim(), lineTokens[3], lineTokens[4], lineTokens[5]);
-                    UserList.add(o);
-                    ownerCount++;
-                }
-                
-                else {
-                    throw new Exception("Error; Can only have 1 owner.");
-                }
+                Owner o = new Owner(lineTokens[1].trim(), lineTokens[2].trim(), lineTokens[3], lineTokens[4], lineTokens[5]);
+                UserList.add(o);
+                ownerCount++;
             }
         }
         br.close();
@@ -57,30 +50,32 @@ public class runner {
         String[] PrintArr;
 
         if (currentActiveUser == null) {
-            PrintArr = new String[]{"Sign in", "Bread catalog", "About us", "Contact"};
+            PrintArr = new String[]{"Sign in", "Bread catalog", "About us", "Contact", "Settings"};
         } 
         else {
             PrintArr = new String[]{"Welcome ", "Bread catalog", "About us", "Contact", "Settings"};
         }
 
+        if (currentActiveUser == null) {
+            System.out.println("c: Create an account.");
+        }
+
         for (int i = 0; i < PrintArr.length; i++) {
-            if (i == 0) {
-                System.out.println("q: quit");
-            }
-            if (PrintArr[0].trim().equals("Welcome")) {
-                System.out.println(PrintArr[0] + " ");
+            if (i == 0 && currentActiveUser != null) {
+                System.out.println("Welcome, " + currentActiveUser.getUserName());
                 continue;
             }
-            System.out.println((i + 1) + ": " + PrintArr[i]);
+
+            System.out.println((i) + ": " + PrintArr[i]);
         }
             
+        System.out.println("q: Quit");
         System.out.print("Enter the # of either choice:");
         
         return PrintArr;
     }
 
     public static boolean mainMenu(Scanner input) throws Exception {
-        fillListWithLogins();
         boolean programDone = false;
         String opt = "";
 
@@ -94,7 +89,7 @@ public class runner {
             }
 
             for (int i = 0; i < arr.length; i++) {
-                if (Integer.parseInt(opt.trim()) == (i + 1)) {
+                if (Integer.parseInt(opt.trim()) == (i)) {
                     break;
                 }
                 else if (i == arr.length - 1 && Integer.parseInt(opt.trim()) != (i + 1)) {
@@ -102,7 +97,10 @@ public class runner {
                 }
             }
 
-            if (opt.trim().equals("1")) {
+            if (opt.trim().equalsIgnoreCase("c")) {
+                CreateAccount.createAccountOperation(input);
+            }
+            else if (opt.trim().equals("0")) {
                 SignIn.SignInMenu(input);
             }
         }

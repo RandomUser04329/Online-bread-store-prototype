@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -9,7 +10,11 @@ public class Main {
 
         while (program == false) {
             try {
+                runner.fillListWithLogins();
                 program = runner.mainMenu(input);
+            }
+            catch (IOException e) {
+                System.out.println(e.getMessage());
             }
             catch (Exception e) {
                 if (e.getMessage() != null) {
