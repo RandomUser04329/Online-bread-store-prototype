@@ -19,6 +19,10 @@ private static int ownerCount = 0;
         return UserList;
     }
 
+    public static void AddACustomer(UserData c) {
+        UserList.add(c);
+    }
+
     public static void fillListWithLogins() throws IOException, Exception {
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
 
