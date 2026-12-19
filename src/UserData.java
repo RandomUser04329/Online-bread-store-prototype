@@ -33,7 +33,7 @@ public abstract class UserData {
 
     @Override
     public String toString() {
-        return userName + " " + userPassword + " " + name + " " + lastName + " " + userDOB;
+        return type + ", " + userName + ", " + userPassword + ", " + name + ", " + lastName + ", " + userDOB;
     }
 
 }

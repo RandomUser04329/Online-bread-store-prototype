@@ -8,29 +8,28 @@ public class CreateAccount {
     private static String lastName = "";
     private static String dateOfBirth = "";
 
-    public static void createDateOfBirth(Scanner input) {
+    private static void createDateOfBirth(Scanner input) {
         String udateOfBirth = "";
         System.out.print("Enter your DOB(Format: 00/00/0000): ");
         udateOfBirth = input.next();
         dateOfBirth = udateOfBirth;
     }
 
-    public static void createLastName(Scanner input) {
+    private static void createLastName(Scanner input) {
         String ulastName = "";
         System.out.print("Enter your last name: ");
         ulastName = input.next();
         lastName = ulastName;
-
     }
 
-    public static void createName(Scanner input) {
+    private static void createName(Scanner input) {
         String uname = "";
         System.out.print("Enter your first name: ");
         uname = input.next();
         name = uname;
     }
 
-    public static void createPW(Scanner input) throws Exception {
+    private static void createPW(Scanner input) throws Exception {
         ArrayList<UserData> custList = runner.getUserList();
         String newpw = "";
         System.out.print("Enter a password: ");
@@ -47,10 +46,9 @@ public class CreateAccount {
                 break;
             }
         }
-     
     }
 
-    public static void createUsername(Scanner input) throws Exception {
+    private static void createUsername(Scanner input) throws Exception {
         ArrayList<UserData> custList = runner.getUserList();
         String uName = "";
 
@@ -70,7 +68,7 @@ public class CreateAccount {
         }
     }
     
-    public static void createAccountOperation(Scanner input) throws Exception {
+    public static void createAccountOperation(Scanner input) throws IOException, Exception {
         ArrayList<UserData> custList = runner.getUserList();
         boolean accountCreated = false; 
 
@@ -93,35 +91,16 @@ public class CreateAccount {
             else {
                 Customer c = new Customer(userName, pw, name, lastName, dateOfBirth);
                 runner.AddACustomer(c);
-                accountCreated = true;
+                try (BufferedWriter bw = new BufferedWriter(new FileWriter("Login-info.txt", true))) {
+                    bw.write(c.toString());
+                    bw.newLine();
+                }
                 System.out.println("Account successfully created!");
                 System.out.println("Hello " + userName + "!"); 
+                accountCreated = true;
+                break;
             }
             
         }
-
-    }
-
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-
-        try {
-            runner.fillListWithLogins();
-        }
-        catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-        catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            createAccountOperation(input);
-        }
-        catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        
     }
 }

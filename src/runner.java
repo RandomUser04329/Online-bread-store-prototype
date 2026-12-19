@@ -4,7 +4,9 @@ import java.util.*;
 public class runner {
 private static int ownerCount = 0;
     private static int customerCount = 0;
+    // UserList holds all Customers and the owner within the program from the Login-info.txt file.
     private static ArrayList<UserData> UserList = new ArrayList<>();
+    // The current running user (the signed in user)
     private static UserData currentActiveUser = null;
 
     public static UserData getcurrActiveUser() {
@@ -19,10 +21,13 @@ private static int ownerCount = 0;
         return UserList;
     }
 
+
     public static void AddACustomer(UserData c) {
         UserList.add(c);
     }
 
+    // When someone loads the program at first start, this runs automatically and contains all login data.
+    // This method loads the UserList file with login data of each user to use for the rest of the program.
     public static void fillListWithLogins() throws IOException, Exception {
         BufferedReader br = new BufferedReader(new FileReader(new File("Login-info.txt")));
 
@@ -61,7 +66,7 @@ private static int ownerCount = 0;
         }
 
         if (currentActiveUser == null) {
-            System.out.println("c: Create an account.");
+            System.out.println("c: Create an account");
         }
 
         for (int i = 0; i < PrintArr.length; i++) {
@@ -101,7 +106,7 @@ private static int ownerCount = 0;
                 }
             }
 
-            if (opt.trim().equalsIgnoreCase("c")) {
+            if (opt.trim().equals("c")) {
                 CreateAccount.createAccountOperation(input);
             }
             else if (opt.trim().equals("0")) {

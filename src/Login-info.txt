@@ -1,6 +1,5 @@
-** Enter the data from the given text after the colon when prompted to within the program terminal **
-ONLY 1 OWNER LOGIN CAN BE REGISTERED UNLESS YOU DELETE THE CURRENT OWNER
-                TYPE      USERNAME      PASSWORD        NAME  LAST DOB
-Customer login: Customer, MyAccount123, PassW0rd, John, Doe, 09/21/2004
-Customer login: Customer, simpleAcc, passw2rd, john, carl, 00/00/0000
-Owner login: Owner, OwnerAccount23, AVerySectretPsasWord42, Gabe, Smith, 05/23/1993
+**These are logins you may use to try the program with(sign in). Otherwise you can create an account**
+    Type    USERNAME    PASSWORD    NAME    lastname    dateofbirth
+    Customer, randomname123, pasSwo2rd, john, doe, 10/01/2001
+    Customer, anotheruser2, veryEnco2ryptedPas$woRd, jill, doe, 12/05/2003
+    Owner, owneraccount5, Youwlilnevregusettishpsasorwd, Reginald, cornelius, 01/05/1998
