@@ -8,7 +8,7 @@ public class Owner extends UserData {
         
     }
 
-    @Override 
+    @Override
     public void setUserType(String uType) {
         this.type = uType;
     }

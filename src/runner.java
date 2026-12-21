@@ -96,24 +96,18 @@ private static int ownerCount = 0;
                 programDone = true;
                 return programDone;
             }
-
-            for (int i = 0; i < arr.length; i++) {
-                if (Integer.parseInt(opt.trim()) == (i)) {
-                    break;
-                }
-                else if (i == arr.length - 1 && Integer.parseInt(opt.trim()) != (i + 1)) {
-                    throw new Exception("Incorrect # option. Try again.");
-                }
-            }
-
-            if (opt.trim().equals("c")) {
+            else if (opt.trim().equals("c")) {
                 CreateAccount.createAccountOperation(input);
             }
             else if (opt.trim().equals("0")) {
                 SignIn.SignInMenu(input);
             }
+
+            else {
+                throw new IOException("Selected option does not match any of the given options. Try again.");
+            }
         }
 
-        return programDone; 
+        return programDone;
     }
 }

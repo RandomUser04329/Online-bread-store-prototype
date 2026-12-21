@@ -1,5 +1,14 @@
 **These are logins you may use to try the program with(sign in). Otherwise you can create an account**
-    Type    USERNAME    PASSWORD    NAME    lastname    dateofbirth
-    Customer, randomname123, pasSwo2rd, john, doe, 10/01/2001
-    Customer, anotheruser2, veryEnco2ryptedPas$woRd, jill, doe, 12/05/2003
-    Owner, owneraccount5, Youwlilnevregusettishpsasorwd, Reginald, cornelius, 01/05/1998
+Type    USERNAME    PASSWORD    NAME    lastname    dateofbirth
+Customer, randomname123, pasSwo2rd, john, doe, 10/01/2001
+Customer, anotheruser2, veryEnco2ryptedPas$woRd, jill, doe, 12/05/2003
+Owner, owneraccount5, Youwlilnevregusettishpsasorwd, Reginald, cornelius, 01/05/1998
+
+Customer, anotheruser, arandompassword, John, doe, 12/04/2004
+Customer, auser, jusset, John, doe, 12/04/2004
+Customer, RandomUser, j, john, doe, 12/04/2004
+Customer, anotherrandomuser, pass, John, Doe, 12/04/2004
+Customer, Justanotheruser, passwred, John, Doe, 12/04/2004
+Customer, justanotheruser, Randompasswrod, john, doe, 12/04/2004
+Customer, justanohter, pswrod, John, doe, 12/04/2004
+Customer, ausername, Arand0mPas$word, John, doe, 12/04/2004
