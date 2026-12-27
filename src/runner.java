@@ -6,26 +6,11 @@ private static int ownerCount = 0;
     private static int customerCount = 0;
     // UserList holds all Customers and the owner within the program from the Login-info.txt file.
     private static ArrayList<UserData> UserList = new ArrayList<>();
-    // The current running user (the signed in user)
-    private static UserData currentActiveUser = null;
+    
+    // BreadList that holds all current bread items in the store.
+    private static ArrayList<Bread> BreadList = new ArrayList<>();
 
-    public static UserData getcurrActiveUser() {
-        return currentActiveUser; 
-    }
-
-    public static void setCurrentActiveUser(UserData newUser) {
-        currentActiveUser = newUser;
-    }
-
-    public static ArrayList<UserData> getUserList() {
-        return UserList;
-    }
-
-
-    public static void AddACustomer(UserData c) {
-        UserList.add(c);
-    }
-
+    //-------------------------------------------
     // When someone loads the program at first start, this runs automatically and contains all login data.
     // This method loads the UserList file with login data of each user to use for the rest of the program.
     public static void fillListWithLogins() throws IOException, Exception {
@@ -55,14 +40,72 @@ private static int ownerCount = 0;
         br.close();
     }
 
-    private static String[] mainMenuPrint() {
+    // The current running user (the signed in user)
+    private static UserData currentActiveUser = null;
+
+    public static UserData getcurrActiveUser() {
+        return currentActiveUser; 
+    }
+
+    public static void setCurrentActiveUser(UserData newUser) {
+        currentActiveUser = newUser;
+    }
+
+    public static ArrayList<UserData> getUserList() {
+        return UserList;
+    }
+
+    public static void AddACustomer(UserData c) {
+        UserList.add(c);
+    }
+    //-------------------------------------------
+    
+    // When the user loads the Bread catalog option, This method will automatically fill up the arraylist with current bread data from the breadcatalog text file
+    public static void fillListWithBreadData() throws IOException, Exception {
+        BufferedReader br = new BufferedReader(new FileReader("BreadCatalog.txt"));
+
+        if (!(new File("BreadCatalog.txt")).exists()) {
+            throw new IOException("Bread Catalog file does not exist.");
+        }
+
+        while (br.ready()) {
+            String line = br.readLine();
+
+            if (line.contains(",")) {
+                String[] lineParts = line.split(",");
+                Bread b = new Bread(lineParts[0], lineParts[1], Double.parseDouble(lineParts[2]), lineParts[3]);
+                BreadList.add(b);
+            }
+
+        }
+
+        for (int i = 0; i < BreadList.size(); i++) {
+            System.out.println(BreadList.get(i).getBreadPrice());
+        }
+
+        br.close();
+    }
+
+    public static void printBreadNames() {
+        for (int i = 0; i < BreadList.size(); i++) {
+            System.out.println(BreadList.get(i).getBreadName());
+        }
+    }
+    
+    public static ArrayList<Bread> getBreadList() {
+        return BreadList;
+    }
+    //-------------------------------------------
+
+
+    private static void mainMenuPrint() {
         String[] PrintArr;
 
         if (currentActiveUser == null) {
-            PrintArr = new String[]{"Sign in", "Bread catalog", "About us", "Contact", "Settings"};
+            PrintArr = new String[]{"Sign in", "Bread catalog", "About us", "Contact"};
         } 
         else {
-            PrintArr = new String[]{"Welcome ", "Bread catalog", "About us", "Contact", "Settings"};
+            PrintArr = new String[]{"Welcome ", "Bread catalog", "About us", "Contact"};
         }
 
         if (currentActiveUser == null) {
@@ -80,16 +123,15 @@ private static int ownerCount = 0;
             
         System.out.println("q: Quit");
         System.out.print("Enter the # of either choice:");
-        
-        return PrintArr;
     }
 
     public static boolean mainMenu(Scanner input) throws Exception {
+        System.out.println("----Doughlicious Bread----");
         boolean programDone = false;
         String opt = "";
 
         while (programDone == false) {
-            String[] arr = mainMenuPrint();
+            mainMenuPrint();
             opt = input.next();
 
             if (opt.trim().equals("q")) {
@@ -101,6 +143,9 @@ private static int ownerCount = 0;
             }
             else if (opt.trim().equals("0")) {
                 SignIn.SignInMenu(input);
+            }
+            else if (opt.trim().equals("1")) {
+                BreadMarket.StartMarket(input);
             }
 
             else {

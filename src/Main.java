@@ -8,9 +8,19 @@ public class Main {
         System.out.println("Welcome to the Doughlicious Sourdough bread store");
         Boolean program = false;
 
+        try {
+            runner.fillListWithBreadData();
+            runner.fillListWithLogins();
+        } 
+        catch (IOException e) {
+            System.out.println(e.getMessage());
+        }   
+        catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
         while (program == false) {
             try {
-                runner.fillListWithLogins();
                 program = runner.mainMenu(input);
             }
             catch (IOException e) {

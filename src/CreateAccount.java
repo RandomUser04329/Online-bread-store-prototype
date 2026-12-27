@@ -20,13 +20,23 @@ public class CreateAccount {
             int indexOfLastSlash = udateOfBirth.lastIndexOf("/");
 
             String month = udateOfBirth.substring(0, indexOfFirstSlash);
+            if (month.startsWith("0")) {
+                month = month.substring(0 + 1);
+            }
+
             String day = udateOfBirth.substring(indexOfFirstSlash + 1, indexOfLastSlash);
             if (day.startsWith("0")) {
                 day = day.substring(0 + 1);
             }
+            
             String year = udateOfBirth.substring(indexOfLastSlash + 1);
-
             LocalDate currentDate = LocalDate.now();
+
+            if (udateOfBirth.length() > 10) {
+                System.out.println("Incorrect date. Try again");
+                udateOfBirth = "";
+                continue;
+            }
 
             if (Integer.parseInt(month) < 1 || Integer.parseInt(month) > 12) {
                 System.out.println("Incorrect month time. Try again.");
@@ -76,17 +86,24 @@ public class CreateAccount {
         while (newpw.equals("")) {
             System.out.print("Enter a password\n(Preferebly a length of 8 or more, atleast 1 special character or more, 1 Uppercase letter, 1 number)): ");
             newpw = input.next();
-            Character[] specialChars = {'$', '#', '@', '%', '*'};
+        
+            if (newpw.length() < 8) {
+                System.out.println("Password is not of length 8 or more. Try again.");
+                newpw = "";
+                continue;
+            }
 
             for (i = 0; i < newpw.length(); i++) {
                 if (Character.isUpperCase(newpw.charAt(i))) {
                     upperCaseCharCount++;
                     continue;
                 }
-                if (specialChars[i].equals(newpw.charAt(i))) {
+
+                if (Character.isLetterOrDigit(newpw.charAt(i))) {
                     specialCharCount++;
                     continue;
                 }
+                
                 if (Character.isDigit(newpw.charAt(i))) {
                     numberCharCount++;
                     continue;
@@ -167,6 +184,7 @@ public class CreateAccount {
             else {
                 Customer c = new Customer(userName, pw, name, lastName, dateOfBirth);
                 runner.AddACustomer(c);
+                runner.setCurrentActiveUser(c);
                 try (BufferedWriter bw = new BufferedWriter(new FileWriter("Login-info.txt", true))) {
                     bw.write(c.toString());
                     bw.newLine();
