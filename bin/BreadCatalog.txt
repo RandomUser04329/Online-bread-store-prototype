@@ -1,8 +1,9 @@
 **THIS IS THE BREAD CATALOG THAT IS INSTANTLY INSTALLED TO THE PROGRAM ONCE STARTED**
 **HOWEVER ONLY THE OWNER CAN ADD NEW BREAD ITEMS OR CHANCE CERTAIN ATTRIBUTES OF THE ITEMS**
-NAME | TYPE | PRICE | EXPIRATION DATE
-Chocolate Chip Sourdough, Sourdough, 8.00, 01/02/27
-Blueberry Sourdough, Sourdough, 8.00, 1/02/27
-Pistachio Nut Sourdough, Sourdough, 8.00, 1/02/27
-Cinnamon Banana Sourdough, Sourdough, 8.00, 1/05/27
+FlAVOR | NAME | PRICE | EXPIRATION DATE
+Chocolate Chip, Chocolate chip Sourdough, 8.00
+Blueberry, Blueberry Sourdough, 8.00
+Pistachio Nut, Pistachio nut Sourdough, 8.00
+Cinnamon Banana, Cinnamon banana Sourdough, 8.00
+Triple Chocolate, Triple chocolate Sourdough, 8.00
 

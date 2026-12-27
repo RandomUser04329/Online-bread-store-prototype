@@ -1,51 +1,41 @@
 public class Bread {
+    private String flavor;
     private String name;
-    private String type;
-    private String dateOfExpiration;
     private double price;
 
-    public Bread(String name, String type, double price,String dateOfExpiration) {
+    public Bread(String flavor, String name, double price) {
+        this.flavor = flavor;
         this.name = name;
-        this.type = type;
         this.price = price;
-        this.dateOfExpiration = dateOfExpiration;
     }
 
-    public void setBreadName(String name) {
-        this.name = name;
+    public void setBreadFlavor(String f) {
+        this.flavor = f;
     }
 
     public void setBreadPrice(double price) {
         this.price = price;
     }
 
-    public void setBreadType(String type) {
-        this.type = type;
+    public void setBreadName(String n) {
+        this.name = n;
     }
 
-    public void setBreadExpiration(String expiration) {
-        dateOfExpiration = expiration;
+    public String getBreadFlavor() {
+        return flavor;
     }
 
     public String getBreadName() {
         return name;
     }
 
-    public String getBreadType() {
-        return type;
-    }
-
     public double getBreadPrice() {
         return price;
     }
 
-    public String getBreadExpirationDate() {
-        return dateOfExpiration;
-    }
 
     @Override 
     public String toString() {
-        return "" + name + "\nPrice: " + price +
-            "\nExpiration Date: " + dateOfExpiration;
+        return "" + name + "\nPrice: " + price;
     }
 }

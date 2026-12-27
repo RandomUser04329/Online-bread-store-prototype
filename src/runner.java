@@ -73,22 +73,18 @@ private static int ownerCount = 0;
 
             if (line.contains(",")) {
                 String[] lineParts = line.split(",");
-                Bread b = new Bread(lineParts[0], lineParts[1], Double.parseDouble(lineParts[2]), lineParts[3]);
+                Bread b = new Bread(lineParts[0], lineParts[1], Double.parseDouble(lineParts[2]));
                 BreadList.add(b);
             }
 
         }
 
-        for (int i = 0; i < BreadList.size(); i++) {
-            System.out.println(BreadList.get(i).getBreadPrice());
-        }
-
         br.close();
     }
 
-    public static void printBreadNames() {
+    public static void printBreadFlavors() {
         for (int i = 0; i < BreadList.size(); i++) {
-            System.out.println(BreadList.get(i).getBreadName());
+            System.out.println(BreadList.get(i).getBreadFlavor());
         }
     }
     
