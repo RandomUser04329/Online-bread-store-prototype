@@ -9,7 +9,7 @@ public class BreadMarket {
 
         while (cont.equals("")) {
             System.out.println("Type c to continue.");
-            cont = c.next(); 
+            cont = c.next();
             
             if (!cont.trim().equalsIgnoreCase("c")) {
                 System.out.println("Error on input. Try again.");
@@ -41,11 +41,12 @@ public class BreadMarket {
         boolean marketProgram = false;
 
         while (marketProgram == false) {
-            System.out.println("---Bread Items---");
+            System.out.println("---Bread Flavors---");
             runner.printBreadFlavors();
             System.out.println("Enter q to go back.");
-            System.out.print("Enter either of the flavors for info:");
-            breadFlavor = input.next();
+            System.out.print("Enter either of the flavors for info: ");
+            input.nextLine();
+            breadFlavor = input.nextLine();
 
             if (!breadFlavor.equals("")) {
                 if (breadFlavor.trim().equalsIgnoreCase("q")) {
@@ -57,7 +58,6 @@ public class BreadMarket {
 
             if (foundBreadItem != null) {
                 viewBreadData(foundBreadItem, input);
-                System.out.println("here");
                 breadFlavor = "";
                 foundBreadItem = null;
                 marketProgram = false;

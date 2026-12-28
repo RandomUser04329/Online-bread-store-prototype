@@ -73,7 +73,7 @@ private static int ownerCount = 0;
 
             if (line.contains(",")) {
                 String[] lineParts = line.split(",");
-                Bread b = new Bread(lineParts[0], lineParts[1], Double.parseDouble(lineParts[2]));
+                Bread b = new Bread(lineParts[0].trim(), lineParts[1].trim(), Double.parseDouble(lineParts[2]));
                 BreadList.add(b);
             }
 
@@ -117,8 +117,8 @@ private static int ownerCount = 0;
             System.out.println((i) + ": " + PrintArr[i]);
         }
             
-        System.out.println("q: Quit");
-        System.out.print("Enter the # of either choice:");
+        System.out.println("Enter q to Quit.");
+        System.out.print("Enter the # of either choice: ");
     }
 
     public static boolean mainMenu(Scanner input) throws Exception {
@@ -143,7 +143,12 @@ private static int ownerCount = 0;
             else if (opt.trim().equals("1")) {
                 BreadMarket.StartMarket(input);
             }
-
+            else if (opt.trim().equals("2")) {
+                AboutUs.AboutUsPage(input);
+            }
+            else if (opt.trim().equals("3")) {
+                Contact.ContactPage(input);
+            }
             else {
                 throw new IOException("Selected option does not match any of the given options. Try again.");
             }

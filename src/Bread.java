@@ -36,6 +36,6 @@ public class Bread {
 
     @Override 
     public String toString() {
-        return "" + name + "\nPrice: " + price;
+        return "Name: " + name + "\nPrice: " + price;
     }
 }
